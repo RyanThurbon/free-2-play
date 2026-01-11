@@ -46,7 +46,7 @@ export const getGamesList = createServerFn({ method: "GET" })
             };
         }
 
-        if (!Array.isArray(data)) {
+        if (!Array.isArray(gamesList)) {
             return { success: true, data: [] };
         }
 
