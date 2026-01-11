@@ -2,26 +2,17 @@ import { GameListDisplayCard } from "@/components/games-list-display-card";
 import { GamesListFilter } from "@/components/games-list-filter";
 import { GameListGridLayout } from "@/components/layouts/games-list-grid-layout";
 import { ClearFiltersButton } from "@/components/shared/clear-filters-button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useGamesList } from "@/hooks/use-games-list";
 
 export function GamesListSection() {
     const { data: gamesList, error } = useGamesList();
 
     if (error) {
-        return (
-            <Card className="py-4">
-                <CardContent>{error.message}</CardContent>
-            </Card>
-        );
+        return <p>{error.message}</p>;
     }
 
     if (gamesList.length === 0) {
-        return (
-            <Card className="py-4">
-                <CardContent>No results found.</CardContent>
-            </Card>
-        );
+        return <p>No results found.</p>;
     }
 
     return (
